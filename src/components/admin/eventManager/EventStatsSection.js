@@ -11,7 +11,8 @@ import {
 import { Event, Group, NotificationsActive } from "@mui/icons-material";
 import axios from "axios";
 
-const API_BASE_URL = "https://vocal-fusion.onrender.com";
+// const API_BASE_URL = "https://vocal-fusion.onrender.com";
+const API_BASE_URL = "https://vocal-fusion-api-68882690958.africa-south1.run.app";
 
 export default function EventStatsSection({ onAddEventClick }) {
   const [stats, setStats] = useState({

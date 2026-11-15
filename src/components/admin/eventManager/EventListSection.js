@@ -61,7 +61,7 @@ export default function EventListSection({ events, onEdit, onDelete, loading }) 
                     <TableCell colSpan={6} align="center" sx={{ py: 4 }}>
                       <CircularProgress color="error" size={28} />
                       <Typography variant="body2" sx={{ mt: 1, color: "#777" }}>
-                        Loading events...
+                        <em>Loading events...</em>                        
                       </Typography>
                     </TableCell>
                   </TableRow>

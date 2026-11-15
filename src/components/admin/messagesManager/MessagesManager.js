@@ -78,11 +78,16 @@ export default function MessagesManager() {
   /** Mark message as Read */
   const handleMarkAsRead = async (id) => {
     try {
-      await axios.patch(`${API_BASE_URL}/messages/${id}/status`, { "status": "read" });
+      await axios.put(
+        `${API_BASE_URL}/messages/${id}/status`,
+        { status: "read" }
+      );
 
       setMessages((prev) =>
         prev.map((m) =>
-          m.id === id ? { ...m, "status": "read" } : m
+          m.id === id
+            ? { ...m, status: "read" }
+            : m
         )
       );
     } catch (error) {
@@ -122,21 +127,35 @@ export default function MessagesManager() {
   /** Stats */
   const stats = useMemo(() => {
     const total = messages.length;
-    const unread = messages.filter((m) => m.status === "Unread").length;
-    const replied = messages.filter((m) => m.status === "Replied").length;
+
+    const unread = messages.filter(
+      (m) => m.status?.toLowerCase() === "unread"
+    ).length;
+
+    const replied = messages.filter(
+      (m) => m.status?.toLowerCase() === "replied"
+    ).length;
 
     const lastMessageTime = messages[0]?.created_at
       ? timeAgo(messages[0].created_at)
       : "—";
 
     return [
-      { icon: <Mail color="error" />, label: "Total Messages", value: total },
+      {
+        icon: <Mail color="error" />,
+        label: "Total Messages",
+        value: total,
+      },
       {
         icon: <MarkEmailUnread color="warning" />,
         label: "Unread Messages",
         value: unread,
       },
-      { icon: <Reply color="error" />, label: "Replied Messages", value: replied },
+      {
+        icon: <Reply color="error" />,
+        label: "Replied Messages",
+        value: replied,
+      },
       {
         icon: <AccessTime color="secondary" />,
         label: "Last Message",
@@ -144,31 +163,6 @@ export default function MessagesManager() {
       },
     ];
   }, [messages]);
-
-  // const stats = useMemo(() => {
-  //   const total = messages.length;
-  //   const unread = messages.filter((m) => m.status === "Unread").length;
-  //   const replied = messages.filter((m) => m.status === "Replied").length;
-
-  //   const lastMessageTime = messages[0]?.created_at
-  //     ? new Date(messages[0].created_at).toLocaleString()
-  //     : "—";
-
-  //   return [
-  //     { icon: <Mail color="error" />, label: "Total Messages", value: total },
-  //     {
-  //       icon: <MarkEmailUnread color="warning" />,
-  //       label: "Unread Messages",
-  //       value: unread,
-  //     },
-  //     { icon: <Reply color="error" />, label: "Replied Messages", value: replied },
-  //     {
-  //       icon: <AccessTime color="secondary" />,
-  //       label: "Last Message",
-  //       value: lastMessageTime,
-  //     },
-  //   ];
-  // }, [messages]);
 
   return (
     <Box>

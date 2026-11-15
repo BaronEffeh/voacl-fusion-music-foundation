@@ -121,7 +121,7 @@ const RecentActivity = () => {
                   <TableCell colSpan={3} align="center" sx={{ py: 4 }}>
                     <CircularProgress size={24} color="error" />
                     <Typography variant="body2" sx={{ mt: 1 }}>
-                      Loading recent activities...
+                      <em>Loading recent activities...</em>                      
                     </Typography>
                   </TableCell>
                 </TableRow>
