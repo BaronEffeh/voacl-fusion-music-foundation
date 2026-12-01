@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography, Grid, Avatar } from '@mui/material';
+import { Box, Typography, Avatar } from '@mui/material';
 import Ezekwuaku from '../../../assets/team_images/chinyere-eze.png';
 import Ejiga from '../../../assets/team_images/ejiga-anthony.jpg';
 import Okeleke from '../../../assets/team_images/okeleke-amaka.jpg';
@@ -36,26 +36,73 @@ const team = [
 
 const TeamSection = () => {
   return (
-    <Box sx={{ backgroundColor: '#fef6f8', py: 8, textAlign: 'center' }}>
-      <Typography variant="h5" fontWeight="bold" gutterBottom>
+    <Box
+      component="section"
+      sx={{
+        backgroundColor: '#fef6f8',
+        py: { xs: 6, md: 8 },
+        px: { xs: 2, sm: 4, md: 8 },
+        textAlign: 'center',
+      }}
+    >
+      <Typography
+        variant="h5"
+        fontWeight="bold"
+        gutterBottom
+        sx={{ fontSize: { xs: '1.35rem', md: '1.5rem' } }}
+      >
         Meet The Team
       </Typography>
 
-      <Grid container spacing={4} justifyContent="center" mt={2}>
-        {team.map((member, index) => (
-          <Grid item xs={6} sm={4} md={2.4} key={index}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          // gap is 16px on xs and 32px from sm up; item widths below match it
+          gap: { xs: 2, sm: 4 },
+          maxWidth: 1200,
+          mx: 'auto',
+          mt: { xs: 3, md: 4 },
+        }}
+      >
+        {team.map((member) => (
+          <Box
+            key={member.name}
+            sx={{
+              // 2 per row on xs, 3 per row on sm/md, 5 per row from lg
+              width: {
+                xs: 'calc(50% - 8px)',
+                sm: 'calc(33.333% - 21.34px)',
+                lg: 'calc(20% - 25.6px)',
+              },
+              minWidth: 0,
+            }}
+          >
             <Avatar
               src={member.image}
               alt={member.name}
-              sx={{ width: 120, height: 120, mx: 'auto', mb: 2 }}
+              sx={{
+                width: { xs: 96, sm: 120 },
+                height: { xs: 96, sm: 120 },
+                mx: 'auto',
+                mb: 2,
+                '& img': { objectPosition: 'top' },
+              }}
             />
-            <Typography fontWeight="bold">{member.name}</Typography>
+            <Typography
+              fontWeight="bold"
+              sx={{ fontSize: { xs: '0.95rem', sm: '1rem' }, wordBreak: 'break-word' }}
+            >
+              {member.name}
+            </Typography>
             <Typography variant="body2">{member.role}</Typography>
-          </Grid>
+          </Box>
         ))}
-      </Grid>
+      </Box>
     </Box>
   );
 };
 
 export default TeamSection;
+

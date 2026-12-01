@@ -1,50 +1,61 @@
 import React from 'react';
-import { Box, Typography, Grid } from '@mui/material';
+import { Box, Typography, Stack } from '@mui/material';
+
+const items = [
+  {
+    title: 'Our Vision',
+    body: 'A future where every child experiences the transformative power of music, regardless of background or location.',
+  },
+  {
+    title: 'Our Mission',
+    body: 'To inspire and empower students by providing inclusive, music-driven programs that foster talent, teamwork, and confidence in school communities.',
+  },
+];
 
 const VisionAndMission = () => {
   return (
     <Box
+      component="section"
       sx={{
         py: { xs: 6, md: 10 },
-        px: { xs: 2, md: 8 },
+        px: { xs: 2, sm: 4, md: 8 },
         backgroundColor: '#EFDEE6',
       }}
     >
-      <Grid
-        container
-        spacing={4}
-        alignItems="center"
-        textAlign="center"
-        justifyContent="space-between"
-        px="50px"
+      <Stack
         direction={{ xs: 'column', md: 'row' }}
+        spacing={{ xs: 5, md: 8 }}
+        alignItems={{ xs: 'center', md: 'flex-start' }}
+        justifyContent="space-between"
+        sx={{ maxWidth: 1200, mx: 'auto', textAlign: 'center' }}
       >
-        <Grid item xs={12} md={6} sx={{width: "466px"}}>
-          <Box sx={{ pr: { md: 4 } }}>
-            <Typography variant="h4" fontWeight="bold" gutterBottom>
-              Our Vision
+        {items.map(({ title, body }) => (
+          <Box
+            key={title}
+            sx={{
+              flex: { md: '1 1 0' },
+              width: '100%',
+              maxWidth: { xs: 560, md: 'none' },
+              minWidth: 0,
+            }}
+          >
+            <Typography
+              variant="h4"
+              fontWeight="bold"
+              gutterBottom
+              sx={{ fontSize: { xs: '1.75rem', md: '2.125rem' } }}
+            >
+              {title}
             </Typography>
-            <Typography variant="body1" paragraph>
-              A future where every child experiences the transformative power of music, 
-              regardless of background or location.
+            <Typography variant="body1" sx={{ lineHeight: 1.7 }}>
+              {body}
             </Typography>
           </Box>
-        </Grid>
-
-        <Grid item xs={12} md={6} sx={{width: "466px"}}>
-          <Box sx={{ pr: { md: 4 } }}>
-            <Typography variant="h4" fontWeight="bold" gutterBottom>
-              Our Mission
-            </Typography>
-            <Typography variant="body1" paragraph>
-              To inspire and empower students by providing inclusive, music-driven programs that 
-              foster talent, teamwork, and confidence in school communities.
-            </Typography>
-          </Box>
-        </Grid>
-      </Grid>
+        ))}
+      </Stack>
     </Box>
   );
 };
 
 export default VisionAndMission;
+

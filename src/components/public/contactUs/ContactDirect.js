@@ -1,59 +1,67 @@
 import React from "react";
-import { Box, Typography, Paper, Grid } from "@mui/material";
+import { Box, Typography, Paper, Stack, Link } from "@mui/material";
+
+const cardSx = {
+  p: { xs: 2.5, sm: 3 },
+  borderRadius: 2,
+  boxShadow: "0px 1px 4px rgba(0,0,0,0.1)",
+  textAlign: "center",
+  width: "100%",
+  maxWidth: { xs: 420, sm: 360 },
+  flex: { sm: "1 1 0" },
+  minWidth: 0,
+  overflowWrap: "anywhere",
+};
 
 const ContactDirect = () => {
   return (
     <Box
+      component="section"
       sx={{
-        py: 8,
+        py: { xs: 6, md: 8 },
+        px: { xs: 2, sm: 4 },
         textAlign: "center",
         bgcolor: "#EFDEE6",
-        marginTop: 4,
+        mt: { xs: 2, md: 4 },
       }}
     >
       <Typography variant="h6" gutterBottom>
         Prefer to reach us directly?
       </Typography>
-      <Typography variant="body1" sx={{ mb: 4 }}>
+      <Typography variant="body1" sx={{ mb: { xs: 3, md: 4 } }}>
         You can send an email or call us using the details below:
       </Typography>
 
-      <Grid
-        container
-        spacing={4}
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={{ xs: 2, sm: 3, md: 4 }}
         justifyContent="center"
-        alignItems="center"
+        alignItems={{ xs: "center", sm: "stretch" }}
+        sx={{ maxWidth: 800, mx: "auto" }}
       >
-        <Grid item xs={12} sm={6} md={3}>
-          <Paper
-            elevation={0}
-            sx={{
-              p: 3,
-              borderRadius: 2,
-              boxShadow: "0px 1px 4px rgba(0,0,0,0.1)",
-              textAlign: "center",
-            }}
-          >
-            <Typography> Email: <a href="mailto:hello@vocalfusion.org.ng">hello@vocalfusion.org.ng</a></Typography>
-          </Paper>
-        </Grid>
+        <Paper elevation={0} sx={cardSx}>
+          <Typography>
+            Email:{" "}
+            <Link href="mailto:hello@vocalfusion.org.ng" underline="hover">
+              hello@vocalfusion.org.ng
+            </Link>
+          </Typography>
+        </Paper>
 
-        <Grid item xs={12} sm={6} md={3}>
-          <Paper
-            elevation={0}
-            sx={{
-              p: 3,
-              borderRadius: 2,
-              boxShadow: "0px 1px 4px rgba(0,0,0,0.1)",
-              textAlign: "center",
-            }}
-          >
-            <Typography> Phone: <a href="tel:+2341112223334">+234 111 222 3334</a></Typography>
-          </Paper>
-        </Grid>
-      </Grid>
+        <Paper elevation={0} sx={cardSx}>
+          <Typography>
+            Phone:{" "}
+            <Link href="tel:+2341112223334" underline="hover">
+              +234 111 222 3334
+            </Link>
+          </Typography>
+        </Paper>
+      </Stack>
     </Box>
   );
 };
 
 export default ContactDirect;
+
+
+
